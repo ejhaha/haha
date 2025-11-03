@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>hello
+    
+  </title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to top, #a3d977, #c8f7ff);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: "Comic Sans MS", sans-serif;
+      overflow: hidden;
+    }
+
+    /* Container for flower and pot */
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: sway 3s infinite ease-in-out;
+      transform-origin: bottom center;
+    }
+
+    /* Flower head */
+    .flower {
+      position: relative;
+      width: 150px;
+      height: 150px;
+    }
+
+    .petal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 60px;
+      height: 25px;
+      background: #ffd700;
+      border-radius: 50px;
+      transform-origin: left center;
+    }
+
+    /* Create 20 petals closer to the center */
+    .petal:nth-child(1) { transform: rotate(0deg) translateX(35px); }
+    .petal:nth-child(2) { transform: rotate(18deg) translateX(35px); }
+    .petal:nth-child(3) { transform: rotate(36deg) translateX(35px); }
+    .petal:nth-child(4) { transform: rotate(54deg) translateX(35px); }
+    .petal:nth-child(5) { transform: rotate(72deg) translateX(35px); }
+    .petal:nth-child(6) { transform: rotate(90deg) translateX(35px); }
+    .petal:nth-child(7) { transform: rotate(108deg) translateX(35px); }
+    .petal:nth-child(8) { transform: rotate(126deg) translateX(35px); }
+    .petal:nth-child(9) { transform: rotate(144deg) translateX(35px); }
+    .petal:nth-child(10) { transform: rotate(162deg) translateX(35px); }
+    .petal:nth-child(11) { transform: rotate(180deg) translateX(35px); }
+    .petal:nth-child(12) { transform: rotate(198deg) translateX(35px); }
+    .petal:nth-child(13) { transform: rotate(216deg) translateX(35px); }
+    .petal:nth-child(14) { transform: rotate(234deg) translateX(35px); }
+    .petal:nth-child(15) { transform: rotate(252deg) translateX(35px); }
+    .petal:nth-child(16) { transform: rotate(270deg) translateX(35px); }
+    .petal:nth-child(17) { transform: rotate(288deg) translateX(35px); }
+    .petal:nth-child(18) { transform: rotate(306deg) translateX(35px); }
+    .petal:nth-child(19) { transform: rotate(324deg) translateX(35px); }
+    .petal:nth-child(20) { transform: rotate(342deg) translateX(35px); }
+
+    .center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 60px;
+      height: 60px;
+      background: #6b3e26;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Stem */
+    .stem {
+      width: 14px;
+      height: 160px;
+      background: #228b22;
+      border-radius: 10px;
+      margin-top: -10px;
+      position: relative;
+    }
+
+    /* Leaves */
+    .leaf {
+      position: absolute;
+      width: 60px;
+      height: 30px;
+      background: #3cb371;
+      border-radius: 50px 0 50px 0;
+      top: 60px;
+      transform-origin: left center;
+    }
+
+    .leaf.left {
+      left: -50px;
+      transform: rotate(-25deg);
+    }
+
+    .leaf.right {
+      right: -50px;
+      transform: rotate(25deg) scaleX(-1);
+    }
+
+    /* Pot */
+    .pot {
+      width: 100px;
+      height: 60px;
+      background: #8b4513;
+      border-radius: 0 0 20px 20px;
+      position: relative;
+      margin-top: -5px;
+    }
+
+    .pot::before {
+      content: "";
+      position: absolute;
+      width: 120px;
+      height: 25px;
+      background: #a0522d;
+      top: -10px;
+      left: -10px;
+      border-radius: 15px;
+    }
+
+    /* Animations */
+    @keyframes sway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    /* Message */
+    .message {
+      margin-top: 30px;
+      font-size: 1.2em;
+      color: #4a2c2a;
+      text-align: center;
+      animation: fadeIn 3s ease-in-out forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .flower {
+        width: 100px;
+        height: 100px;
+      }
+      .petal {
+        width: 40px;
+        height: 20px;
+      }
+      .center {
+        width: 40px;
+        height: 40px;
+      }
+      .stem {
+        height: 120px;
+      }
+      .pot {
+        width: 80px;
+        height: 50px;
+      }
+      .message {
+        font-size: 1em;
+        padding: 0 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="flower">
+      <!-- petals -->
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="center"></div>
+    </div>
+    <div class="stem">
+      <div class="leaf left"></div>
+      <div class="leaf right"></div>
+    </div>
+    <div class="pot"></div>
+  </div>
+
+  <div class="message">🌻 Flowers for my wonderful and beautiful baby 💛</div>
+</body>
+</html>
